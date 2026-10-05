@@ -1,0 +1,70 @@
+<section class="page-header">
+  <div>
+    <h1>{{ id ? 'Editar usuário' : 'Novo usuário' }}</h1>
+    <p>{{ id ? 'Atualize os dados do usuário.' : 'Preencha os dados para cadastrar um usuário.' }}</p>
+  </div>
+</section>
+
+<div *ngIf="errorMessage" class="alert alert-error">
+  {{ errorMessage }}
+</div>
+
+<div *ngIf="loading" class="card loading">
+  Carregando usuário...
+</div>
+
+<form *ngIf="!loading" class="card form-card" (ngSubmit)="save()">
+  <div class="form-field">
+    <label for="name">Nome</label>
+    <input
+      type="text"
+      id="name"
+      [(ngModel)]="user.name"
+      name="name"
+      maxlength="100"
+      required
+    >
+  </div>
+
+  <div class="form-field">
+    <label for="email">E-mail</label>
+    <input
+      type="email"
+      id="email"
+      [(ngModel)]="user.email"
+      name="email"
+      maxlength="100"
+      required
+    >
+  </div>
+
+  <div class="form-field">
+    <label for="age">Idade</label>
+    <input
+      type="number"
+      id="age"
+      [(ngModel)]="user.age"
+      name="age"
+      min="0"
+      max="150"
+    >
+  </div>
+
+  <div class="form-field form-field-check">
+    <input
+      type="checkbox"
+      id="status"
+      [(ngModel)]="user.status"
+      name="status"
+    >
+    <label for="status">Usuário ativo</label>
+  </div>
+
+  <div class="form-actions">
+    <button type="submit" class="btn btn-primary" [disabled]="saving">
+      {{ saving ? 'Salvando...' : 'Salvar' }}
+    </button>
+
+    <a routerLink="/" class="btn btn-secondary">Cancelar</a>
+  </div>
+</form>

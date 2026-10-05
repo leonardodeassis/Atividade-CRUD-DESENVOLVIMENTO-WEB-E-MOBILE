@@ -1,0 +1,76 @@
+<section class="page-header">
+  <div>
+    <h1>Usuários</h1>
+    <p>Gerencie os usuários cadastrados no sistema.</p>
+  </div>
+
+  <a routerLink="/novo" class="btn btn-primary">+ Novo usuário</a>
+</section>
+
+<section class="card search-card">
+  <label for="search">Buscar por nome</label>
+  <input
+    id="search"
+    type="text"
+    [(ngModel)]="searchName"
+    (input)="load()"
+    placeholder="Digite um nome"
+  >
+</section>
+
+<div *ngIf="errorMessage" class="alert alert-error">
+  {{ errorMessage }}
+</div>
+
+<div *ngIf="loading" class="card loading">
+  Carregando usuários...
+</div>
+
+<ng-container *ngIf="!loading">
+  <div *ngIf="users.length > 0; else emptyState" class="card table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Nome</th>
+          <th>E-mail</th>
+          <th>Idade</th>
+          <th>Status</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let user of users">
+          <td>{{ user.name }}</td>
+          <td>{{ user.email }}</td>
+          <td>{{ user.age ?? '-' }}</td>
+          <td>
+            <span
+              class="badge"
+              [class.badge-on]="user.status"
+              [class.badge-off]="!user.status"
+            >
+              {{ user.status ? 'Ativo' : 'Inativo' }}
+            </span>
+          </td>
+          <td class="actions">
+            <a [routerLink]="['/editar', user.id]" class="btn btn-secondary">Editar</a>
+            <button
+              type="button"
+              class="btn btn-danger"
+              (click)="remove(user.id!)"
+            >
+              Excluir
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</ng-container>
+
+<ng-template #emptyState>
+  <div class="card empty-state">
+    Nenhum usuário encontrado.
+  </div>
+</ng-template>
